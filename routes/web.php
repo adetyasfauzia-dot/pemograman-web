@@ -1,43 +1,27 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+*/
 
-Route::get('/welcome', function () {
-    return view('welcome');
-});
+// Group untuk halaman pages
+Route::prefix('pages')->group(function () {
 
-Route::get('/user/{id}', function ($id) {
-    return 'User dengan ID ' . $id;
-});
-
-Route::prefix('admin')->group(function () {
-
-    Route::get('/dashboard', function () {
-        return 'Admin Dashboard';
-    });
-
-    Route::get('/users', function () {
-        return 'Admin Users';
-    });
+    Route::view('/home', 'pages.home');
+    Route::view('/about', 'pages.about');
+    Route::view('/contact', 'pages.contact');
+    Route::view('/login', 'pages.login');
+    Route::view('/register', 'pages.register');
+    Route::view('/dashboard', 'pages.dashboard');
 
 });
 
-Route::get('/list-barang', function () {
-    return view('list_barang');
-});
+// Product pakai controller (tetap)
+Route::get('/product', [ProductController::class, 'index']);
 
-use App\Http\Controllers\ListBarangController;
-
-Route::get('/listbarang/{id}/{nama}', [ListBarangController::class, 'tampilkan']);
-
-use App\Http\Controllers\LoginController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\ListItemController;
-
-Route::get('/login', [LoginController::class,'index']);
-Route::get('/dashboard', [DashboardController::class,'index']);
-Route::get('/list-item', [ListItemController::class,'index']);
+Route::redirect('/', '/pages/home');
